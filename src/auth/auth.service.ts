@@ -4,6 +4,7 @@ import { RegisterDto } from './dto/registerUserDto';
 import bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
 import { LoginDto } from './dto/loginUser.dto';
+import { Role } from 'src/user/user.types';
 
 @Injectable()
 export class AuthService {
@@ -28,7 +29,9 @@ export class AuthService {
       password: hash,
     });
 
-    const payload = { sub: user._id };
+    // todo: remove role admin from here. right now it is only for testing
+
+    const payload = { sub: user._id, role: 'admin' };
     const token = await this.jwtService.signAsync(payload);
     return token;
   }
